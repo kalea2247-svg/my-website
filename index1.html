@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Admin Dashboard</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+padding:40px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th,td{
+padding:12px;
+border-bottom:1px solid gray;
+text-align:left;
+}
+
+button{
+padding:6px 12px;
+background:red;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Portfolio Messages</h1>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+<th>Message</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+
+async function loadMessages(){
+
+const res = await fetch("http://localhost:5000/messages")
+
+const data = await res.json()
+
+let rows=""
+
+data.forEach(msg=>{
+
+rows+=`
+
+<tr>
+
+<td>${msg.name}</td>
+<td>${msg.email}</td>
+<td>${msg.message}</td>
+
+<td>
+<button onclick="deleteMsg('${msg._id}')">
+Delete
+</button>
+</td>
+
+</tr>
+
+`
+
+})
+
+document.getElementById("tableBody").innerHTML=rows
+
+}
+
+async function deleteMsg(id){
+
+await fetch("http://localhost:5000/delete/"+id,{
+method:"DELETE"
+})
+
+loadMessages()
+
+}
+
+loadMessages()
+
+</script>
+
+</body>
+
+</html>
